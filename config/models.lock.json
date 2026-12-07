@@ -1,0 +1,23 @@
+{
+  "embedding": {
+    "repository": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "dimensions": 1024,
+    "normalize_embeddings": true
+  },
+  "reranker": {
+    "repository": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "batch_size": 4,
+    "max_input_tokens": 2048,
+    "precision": "float16",
+    "attention": "sdpa",
+    "score": "yes/no relevance probability",
+    "ranking": "rank_rrf_4_1_k20"
+  },
+  "generation": {
+    "location": "calling Agent, not the retrieval server",
+    "scat_agent_example": "deepseek-flash",
+    "required_for_retrieval": false
+  }
+}

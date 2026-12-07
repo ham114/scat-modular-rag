@@ -1,0 +1,26 @@
+{
+  "schema_version": "modular-original-models-evaluation/1",
+  "dataset": "rag-multihop120-candidates/1.0",
+  "dataset_sha256": "44406cf80a1a41fe168eda33941984ee146df4984490631fafed832afdc02d1c",
+  "case_count": 120,
+  "corpus_sha256": "bd2010dab0c5b4ad3586b85c53497847d0a896a9ca09e638fca3a14219ff6aa3",
+  "metrics": {
+    "complete_at_5": 0.675,
+    "complete_at_10": 0.8083333333333333,
+    "group_recall_at_5": 0.8225,
+    "group_recall_at_10": 0.8951388888888889,
+    "p50_seconds": 2.3022383134812117,
+    "p95_seconds": 2.7390353474766016
+  },
+  "paid_model_calls": 0,
+  "answer_generation": false,
+  "limitations": [
+    "Existing candidate diagnostic set, not an untouched holdout",
+    "Retrieval evidence completion, not generated answer accuracy",
+    "No labels or model tuning changed"
+  ],
+  "measured_at": "2026-12-07",
+  "source_repository_commit": "a1269ac9cd172913afa628ecadc231aa42c85c35",
+  "scope": "Historical SCAT integration run before standalone extraction; private corpus and labels are not published",
+  "chunk_count": 8919
+}

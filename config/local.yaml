@@ -1,0 +1,48 @@
+llm:
+  provider: openai
+  model: disabled-retrieval-only
+  api_key: local-only-not-a-real-key
+  base_url: http://127.0.0.1:9
+  temperature: 0
+  max_tokens: 1024
+embedding:
+  provider: local_bge
+  model: ./models/bge-m3-5617a9f61b028005a4858fdac845db406aefb181
+  dimensions: 1024
+vision_llm:
+  enabled: false
+  provider: openai
+  model: disabled
+  max_image_size: 2048
+vector_store:
+  provider: chroma
+  persist_directory: ./data/db/chroma
+  collection_name: default
+retrieval:
+  dense_top_k: 200
+  sparse_top_k: 200
+  fusion_top_k: 100
+  rrf_k: 40
+rerank:
+  enabled: false
+  provider: none
+  model: Qwen/Qwen3-Reranker-0.6B
+  top_k: 10
+evaluation:
+  enabled: false
+  provider: custom
+  metrics: [hit_rate, mrr]
+observability:
+  log_level: INFO
+  trace_enabled: false
+  trace_file: ./logs/traces.jsonl
+  structured_logging: true
+ingestion:
+  chunk_size: 1000
+  chunk_overlap: 200
+  splitter: recursive
+  batch_size: 4
+  chunk_refiner:
+    use_llm: false
+  metadata_enricher:
+    use_llm: false

@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/jerry-ai-dev/MODULAR-RAG-MCP-SERVER",
+  "commit": "f658c5a4011c8b826707a65a3b11ce9301b0626f",
+  "declared_license": "MIT (upstream pyproject.toml)",
+  "scat_integration_repository": "https://github.com/ham114/scat-hermes-platform",
+  "scat_integration_commit": "a1269ac9cd172913afa628ecadc231aa42c85c35"
+}

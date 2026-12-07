@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "transport": "HTTP loopback",
+  "chunk_count": 5,
+  "query": "API_PORT 的默认值是多少？",
+  "top_result": "demo-002",
+  "elapsed_seconds": 0.9495578818023205,
+  "paid_model_calls": 0,
+  "model_downloads": 0,
+  "source_imports": "standalone scat-modular-rag checkout; no SCAT main project on PYTHONPATH"
+}
