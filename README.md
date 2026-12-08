@@ -412,6 +412,4 @@ SCAT 本地配置固定使用 BGE-M3 和 Qwen3-Reranker-0.6B，版本见 `config
 
 ## 来源与许可证
 
-通用模块化底座基于 [jerry-ai-dev/MODULAR-RAG-MCP-SERVER](https://github.com/jerry-ai-dev/MODULAR-RAG-MCP-SERVER)，固定版本 `f658c5a`。SCAT 版本新增冻结分块导入、证据身份校验、本地模型配置、领域候选融合、Qwen3 重排、独立服务入口及业务接入验证。
-
 软件使用 MIT 许可证。来源、修改范围与原有声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [LICENSE](LICENSE)。
