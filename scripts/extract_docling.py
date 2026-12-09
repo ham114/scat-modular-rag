@@ -19,9 +19,9 @@ def main():
     parser.add_argument('--end',type=int,default=2147483647)
     parser.add_argument('--ocr',action='store_true')
     parser.add_argument('--skip-review',action='store_true',help='Skip post-conversion human review report')
-    parser.add_argument('--review-max-pages',type=int,default=8)
+    parser.add_argument('--review-max-pages',type=int,default=None)
     args=parser.parse_args()
-    if args.review_max_pages < 0:
+    if args.review_max_pages is not None and args.review_max_pages < 0:
         parser.error('review-max-pages must be nonnegative')
     from docling.document_converter import DocumentConverter,PdfFormatOption
     from docling.datamodel.base_models import InputFormat
