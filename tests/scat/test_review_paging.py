@@ -47,3 +47,12 @@ def test_repair_rejects_a_different_original_pdf(viewer,tmp_path,monkeypatch):
     (tmp_path/'review.json').write_text(json.dumps({'source_sha256':'different'}))
     monkeypatch.setitem(sys.modules,'pypdfium2',SimpleNamespace())
     with pytest.raises(ValueError,match='source_hash_mismatch'):viewer.repair_report(tmp_path)
+
+
+def test_structure_attachment_must_match_exported_document(viewer,tmp_path,monkeypatch):
+    original=b'correct original';(tmp_path/'source.pdf').write_bytes(original)
+    (tmp_path/'review.json').write_text(json.dumps({'source_sha256':hashlib.sha256(original).hexdigest(),'document_sha256':'different'}))
+    structured=tmp_path/'document.json';structured.write_text('{}')
+    monkeypatch.setitem(sys.modules,'pypdfium2',SimpleNamespace())
+    with pytest.raises(ValueError,match='structured_document_hash_mismatch'):
+        viewer.repair_report(tmp_path,structured)

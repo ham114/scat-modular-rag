@@ -65,3 +65,29 @@ HTML 与原 PDF、预览图位于同一目录，可用本机浏览器打开 `ind
 
 已有报告可执行 `python scripts/review_docling_output.py --repair-report --output /path/to/review`，补齐问题页预览并更新页面；报告 ID、问题 ID 与审核记录绑定保持不变。修复后重新加载 `index.html`。
 “没有启发式标记”不等于“人工审核通过”。当前报告面向 PDF，不应据此声称 HTML 等其他来源也已审核。
+
+
+## 意见去向与开发处理
+
+本页是离线复核工具，没有后台接收人、工单系统或自动提交接口。意见只临时保存到当前浏览器；
+“导出全部复核记录”下载本机 JSON。可用“导入复核记录”恢复进度，报告 ID、原 PDF 哈希和
+结构化输出哈希必须全部匹配，旧版本或其他文档的记录不会被导入。
+
+“导出开发处理清单”下载 `document-review-actions.json`，需要人工交给负责 Docling / 文档处理
+的开发人员。确认异常形成 `repair_tasks`，确认正常形成 `rule_feedback`；已确认项目必须填写
+理由。每项附有问题解释、物理页码、元素引用、实际结构化片段、检测指标与建议动作，供定位
+解析规则或文档结构。开发人员修复后重新转换或重新检查；这份文件不会自动修改原文或改变入库状态。
+
+页面按问题类型显示内容：文本重叠展示 A/B 两段导出文本；表格展示实际行列、合并跨度与冲突
+位置；图片展示已导出的标题和描述情况；区域错配显示原 PDF 文本层与导出文本。原始 JSON
+默认折叠。没有可靠定位的日志不会随意关联一个表格。
+
+升级旧报告时附加正确的原始结构化导出，才能展示完整表格与元素：
+
+```bash
+python scripts/review_docling_output.py --repair-report \
+  --document /path/to/extraction/document.json --output /path/to/review
+```
+
+结构化导出的 SHA-256 必须匹配报告，已有报告 ID 与问题 ID 保持不变。模板源码为
+`scripts/docling_review.html`，需与生成脚本一起部署。
