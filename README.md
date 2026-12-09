@@ -410,6 +410,10 @@ SCAT 本地配置固定使用 BGE-M3 和 Qwen3-Reranker-0.6B，版本见 `config
 将稳定的开发步骤整理成 Spec 或 Skill，可以复用到编码、测试、修复与打包流程。框架能力、业务适配和验证结果应分别记录，便于后续维护和项目展示。
 
 
+## 文档解析后的人工复核
+
+Docling 导出后新增独立的风险队列与离线核对页，支持对照原 PDF、页码与识别区域，检查临界分数、文本错配、重叠区域、表格结构和未解释图片，填写复核理由并导出记录。也可对旧转换结果单独补扫，无需重新调用模型。详见 [人工复核说明](docs/DOCUMENT_REVIEW.md)。
+
 ## 来源与许可证
 
 软件使用 MIT 许可证。来源、修改范围与原有声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [LICENSE](LICENSE)。
